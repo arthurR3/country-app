@@ -1,0 +1,2 @@
+<country-search-input placeholder="Buscar pais" (value)="query.set($event)" />
+<country-list [countries]="countryResource.value()!" [error]="countryResource.error()"/>

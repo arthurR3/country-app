@@ -1,0 +1,45 @@
+<section class="py-3">
+    <table class="table table-md mt-2 w-full">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Icono</th>
+                <th>Bandera</th>
+                <th>Nombre Oficial</th>
+                <th>Nombre</th>
+                <th>Capital</th>
+                <th>Población</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (error()) {
+            <tr>
+                <td colspan="8">
+                    <div class="alert alert-danger">
+                        <span>{{ error() }}</span>
+                    </div>
+                </td>
+                }
+                @for (country of countries(); track country.cca2; let index = $index) {
+            <tr>
+                <td>{{index + 1}}</td>
+                <td>{{ country.flag }}</td>
+                <td>
+                    <img [src]="country.flagSvg" [alt]="country.name + ' flag'" class="w-10" />
+                </td>
+                <td>{{ country.nameOficial }}</td>
+                <td>{{ country.name }}</td>
+                <td>{{ country.capital }}</td>
+                <td class="flex items-center">
+                    <span class="badge badge-secondary ">{{ country.population |
+                        number}}
+                    </span>
+                </td>
+                <td>
+                    <a [routerLink]="['/country/by', country.cca2]" class="link-secondary cursor-pointer">Más Informacion</a>
+            </tr>
+            }
+        </tbody>
+    </table>
+</section>
