@@ -13,15 +13,7 @@
             </tr>
         </thead>
         <tbody>
-            @if (error()) {
-            <tr>
-                <td colspan="8">
-                    <div class="alert alert-danger">
-                        <span>{{ error() }}</span>
-                    </div>
-                </td>
-                }
-                @for (country of countries(); track country.cca2; let index = $index) {
+            @for (country of countries(); track country.cca2; let index = $index) {
             <tr>
                 <td>{{index + 1}}</td>
                 <td>{{ country.flag }}</td>
@@ -37,8 +29,30 @@
                     </span>
                 </td>
                 <td>
-                    <a [routerLink]="['/country/by', country.cca2]" class="link-secondary cursor-pointer">Más Informacion</a>
+                    <a [routerLink]="['/country/by', country.cca2]" class="link-secondary cursor-pointer">Más
+                        Informacion</a>
             </tr>
+            } @if (error()) {
+            <tr>
+                <td colspan="8" class="text-center">
+                    {{ error() }}
+                </td>
+            </tr>
+            }
+
+            <!--  -->
+            @if(countries().length === 0 && !isLoading() && undefined) {
+            <tr>
+                <td colspan="8" class="text-center">No se encontraron resultados</td>
+            </tr>
+            }
+
+            <!--  -->
+            @if (isLoading()) {
+            <tr>
+                <td colspan="8" class="text-center">Buscando países</td>
+            </tr>
+
             }
         </tbody>
     </table>

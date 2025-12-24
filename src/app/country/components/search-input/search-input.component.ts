@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 
 @Component({
   selector: 'country-search-input',
@@ -7,5 +7,10 @@ import { Component, input, output } from '@angular/core';
 })
 export class SearchInputComponent { 
   placeholder = input<string>('Buscar...');
+  initialValue = input<string>('');
   value = output<string>()
+
+  inputValue = linkedSignal<string>(() => this.initialValue() ?? '');
+
+  
 }

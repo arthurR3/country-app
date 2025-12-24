@@ -1,9 +1,11 @@
-import { Component, inject, input, resource, signal } from '@angular/core';
-import { CountryList } from "../../components/country-list/country-list.component";
+import { Component, inject, input, linkedSignal, resource, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { of } from 'rxjs';
+
 import { SearchInputComponent } from "../../components/search-input/search-input.component";
+import { CountryList } from "../../components/country-list/country-list.component";
 import { CountryService } from '../../services/country.service';
-import { CountryResponse } from '../../interfaces/country.interface';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'by-capital-page',
@@ -11,17 +13,32 @@ import { firstValueFrom } from 'rxjs';
   templateUrl: './by-capital-page.html',
 })
 export class ByCapitalPageComponent {
-  countryService = inject(CountryService)
-  query = signal<string>('');
-  error = signal<string | null>(null);
-  countryResource = resource({
-    request: () => ({query: this.query()}),
-    loader: async ({request}) => {
-      if(!request.query) return []
 
-      return await firstValueFrom(this.countryService.searchByCapital(request.query));
+  countryService = inject(CountryService)
+  activatedRoute = inject(ActivatedRoute);
+  router = inject(Router);
+
+  queryParam = this.activatedRoute.snapshot.queryParamMap.get('query') ?? '';
+
+  query = linkedSignal(() => this.queryParam)
+
+  countryResource = rxResource({
+
+    request: () => (
+      console.log({ query: this.queryParam }),
+      { query: this.query() }
+    ),
+    loader: ({ request }) => {
+      if (!request.query) return of([]);
+
+      this.router.navigate(['country/by-capital'], {
+        queryParams: {
+          query: request.query
+        }
+      });
+      return this.countryService.searchByCapital(request.query);
     }
-  })
+  });
 
   /* isLoading = signal(false);
   hasError = signal<string | null>(null);

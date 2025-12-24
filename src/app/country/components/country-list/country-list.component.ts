@@ -12,4 +12,7 @@ export class CountryList {
 
   countries = input.required<CountryResponse[]>();
   error = input<string | unknown | null>(null);
- }
+  isLoading = input<boolean>(false);
+  isEmpty = input<boolean>(false);
+
+}

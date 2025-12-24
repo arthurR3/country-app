@@ -8,7 +8,7 @@ export class CountryMapper {
             flagSvg: restCountry.flags.svg,
             nameOficial: restCountry.translations['spa']?.official,
             name: restCountry.translations['spa']?.common,
-            capital: restCountry.capital.join(' - '),
+            capital: restCountry.capital?.join(' - '),
             population: restCountry.population,
             region: restCountry.region,
             subregion: restCountry.subregion,
