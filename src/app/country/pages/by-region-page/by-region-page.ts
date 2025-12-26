@@ -28,6 +28,10 @@ function validateQueryParam(queryParams: string) {
 })
 export class ByRegionPageComponent {
 
+  constructor() {
+    
+  }
+
   public regions: Region[] = [
     'Africa',
     'Americas',
@@ -41,18 +45,26 @@ export class ByRegionPageComponent {
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
-  queryParam = this.activatedRoute.snapshot.queryParamMap.get('query') ?? '';
-  selectedRegion = linkedSignal<Region>(() => validateQueryParam(this.queryParam));
+  query = signal<string>('');
+
+  queryParam = this.activatedRoute.queryParamMap.subscribe(params => {
+    this.query.set(params.get('query') || 'Africa');
+  })
+  selectedRegion = linkedSignal<Region>(() => validateQueryParam(this.query()));
 
   countryResource = rxResource({
     request: () => ({ region: this.selectedRegion() }),
     loader: ({ request }) => {
       if (!request.region) return of([]);
 
-      this.router.navigate(['country/by-region'], { queryParams: { query: request.region } });
-
       return this.countryService.searchByRegion(request.region);
     },
   });
 
+
+  onSelectRegion(region: Region) {
+    this.router.navigate([], {
+      queryParams: { query: region }
+    });
+  }
 }
